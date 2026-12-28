@@ -1,8 +1,9 @@
 # Safe AI Coding Assistant Pipeline
 
 > **NTU Internship 12/2026** — Pipeline CLI & Web an toàn cho các tác vụ hỗ trợ lập trình (debug, review, generate), ứng dụng đầy đủ kiến thức **Session 1–9** với bài toán chuẩn **Discount Calculator Test Oracle**.  
-> **Nhóm thực hiện**: Nguyễn Thành Quý & Võ Chí Thông
 > **Mentor hướng dẫn**: Nguyễn Thị Hoàng Ngọc
+> **Nhóm thực hiện**: Nguyễn Thành Quý & Võ Chí Thông
+
 ---
 
 ## 1. Kiến trúc hệ thống & Ánh xạ Session 1–9
@@ -64,7 +65,7 @@ Safe-AI-Pipeline/
 ├─ samples/         # 100% mock data: 10 mẫu S4 + 4 mẫu lỗi JSON
 ├─ docs/            # Step 0: User stories & Backlog
 ├─ tests/           # Automated test suite (unittest / pytest compatible)
-├─ reports/         # Bằng chứng do pipeline tự sinh (KHÔNG viết tay)
+├─ reports/         # Bằng chứng do pipeline tự sinh
 ├─ .env.example     # Mẫu biến môi trường cho chế độ --live (không chứa secret)
 └─ README.md
 ```
