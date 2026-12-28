@@ -72,4 +72,6 @@ def get_discount_test_cases() -> List[Tuple[str, str, Any, Any, Tuple[str, Any]]
         ("D12", "Mốc 10,000,000 ngày lễ 02/09 (cap 18%, không phải 20%)", 10_000_000, datetime.date(2026, 9, 2), ("OK", 1_800_000)),
         ("D13", "Làm tròn xuống tại trần 18% với 10,000,001 ngày lễ", 10_000_001, datetime.date(2026, 9, 2), ("OK", 1_800_000)),
         ("D14", "Chuỗi ngày lễ '30/04' với đơn 2,000,000 (10%)", 2_000_000, "30/04", ("OK", 200_000)),
+        # D15: các ca cũ không bắt được code quên ngày lễ 01/01
+        ("D15", "Mốc 1,000,000 ngày lễ 01/01 (5%+5%=10%)", 1_000_000, datetime.date(2026, 1, 1), ("OK", 100_000)),
     ]
