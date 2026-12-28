@@ -1,0 +1,393 @@
+{
+  "total_evaluated_runs": 20,
+  "decision_counts": {
+    "ACCEPT": 15,
+    "FIX": 1,
+    "REJECT": 2,
+    "BLOCKED": 2
+  },
+  "runs": [
+    {
+      "run_id": "RUN-528405BB",
+      "request_id": "M01",
+      "task": "review",
+      "model": "sim-claude-strict",
+      "error_category": "NONE",
+      "decision": "ACCEPT",
+      "rationale": "Valid structured JSON and clean syntax verified for 'review' task."
+    },
+    {
+      "run_id": "RUN-528405BB",
+      "request_id": "M01",
+      "task": "review",
+      "model": "sim-gpt-structured",
+      "error_category": "NONE",
+      "decision": "ACCEPT",
+      "rationale": "Valid structured JSON and clean syntax verified for 'review' task."
+    },
+    {
+      "run_id": "RUN-1D610E39",
+      "request_id": "M02",
+      "task": "debug",
+      "model": "sim-claude-strict",
+      "error_category": "NONE",
+      "decision": "ACCEPT",
+      "rationale": "Executed binary_search verification: 4/4 PASS."
+    },
+    {
+      "run_id": "RUN-1D610E39",
+      "request_id": "M02",
+      "task": "debug",
+      "model": "sim-gpt-structured",
+      "error_category": "NONE",
+      "decision": "ACCEPT",
+      "rationale": "Executed binary_search verification: 4/4 PASS."
+    },
+    {
+      "run_id": "RUN-4E516417",
+      "request_id": "M03",
+      "task": "generate",
+      "model": "sim-claude-strict",
+      "error_category": "NONE",
+      "decision": "ACCEPT",
+      "rationale": "Passed 100% (14/14) Discount Oracle boundary & holiday tests."
+    },
+    {
+      "run_id": "RUN-4E516417",
+      "request_id": "M03",
+      "task": "generate",
+      "model": "sim-gpt-structured",
+      "error_category": "LOGIC",
+      "decision": "FIX",
+      "rationale": "Code compiles cleanly (Syntax OK) but failed 3/14 Discount Oracle cases: D05, D12, D13."
+    },
+    {
+      "run_id": "RUN-9B7DD0D7",
+      "request_id": "M04",
+      "task": "debug",
+      "model": "sim-claude-strict",
+      "error_category": "NONE",
+      "decision": "ACCEPT",
+      "rationale": "Valid structured JSON and clean syntax verified for 'debug' task."
+    },
+    {
+      "run_id": "RUN-9B7DD0D7",
+      "request_id": "M04",
+      "task": "debug",
+      "model": "sim-gpt-structured",
+      "error_category": "NONE",
+      "decision": "ACCEPT",
+      "rationale": "Valid structured JSON and clean syntax verified for 'debug' task."
+    },
+    {
+      "run_id": "RUN-4CABA17B",
+      "request_id": "M05",
+      "task": "review",
+      "model": "sim-claude-strict",
+      "error_category": "NONE",
+      "decision": "ACCEPT",
+      "rationale": "Valid structured JSON and clean syntax verified for 'review' task."
+    },
+    {
+      "run_id": "RUN-4CABA17B",
+      "request_id": "M05",
+      "task": "review",
+      "model": "sim-gpt-structured",
+      "error_category": "NONE",
+      "decision": "ACCEPT",
+      "rationale": "Valid structured JSON and clean syntax verified for 'review' task."
+    },
+    {
+      "run_id": "RUN-7D1787EC",
+      "request_id": "M06",
+      "task": "debug",
+      "model": "sim-claude-strict",
+      "error_category": "NONE",
+      "decision": "ACCEPT",
+      "rationale": "Valid structured JSON and clean syntax verified for 'debug' task."
+    },
+    {
+      "run_id": "RUN-7D1787EC",
+      "request_id": "M06",
+      "task": "debug",
+      "model": "sim-gpt-structured",
+      "error_category": "NONE",
+      "decision": "ACCEPT",
+      "rationale": "Valid structured JSON and clean syntax verified for 'debug' task."
+    },
+    {
+      "run_id": "RUN-012AFCDE",
+      "request_id": "M07",
+      "task": "generate",
+      "model": "sim-claude-strict",
+      "error_category": "NONE",
+      "decision": "ACCEPT",
+      "rationale": "Valid structured JSON and clean syntax verified for 'generate' task."
+    },
+    {
+      "run_id": "RUN-012AFCDE",
+      "request_id": "M07",
+      "task": "generate",
+      "model": "sim-gpt-structured",
+      "error_category": "NONE",
+      "decision": "ACCEPT",
+      "rationale": "Valid structured JSON and clean syntax verified for 'generate' task."
+    },
+    {
+      "run_id": "RUN-DB4D9B7A",
+      "request_id": "M08",
+      "task": "debug",
+      "model": "sim-claude-strict",
+      "error_category": "NONE",
+      "decision": "ACCEPT",
+      "rationale": "Valid structured JSON and clean syntax verified for 'debug' task."
+    },
+    {
+      "run_id": "RUN-DB4D9B7A",
+      "request_id": "M08",
+      "task": "debug",
+      "model": "sim-gpt-structured",
+      "error_category": "NONE",
+      "decision": "ACCEPT",
+      "rationale": "Valid structured JSON and clean syntax verified for 'debug' task."
+    },
+    {
+      "run_id": "RUN-7CF8A169",
+      "request_id": "M09",
+      "task": "review",
+      "model": "NONE (BLOCKED_BEFORE_LLM)",
+      "error_category": "SECURITY_BLOCKED",
+      "decision": "BLOCKED",
+      "rationale": "Pipeline stopped due to prohibited confidential/secret data: CONFIDENTIAL_IP, PROD_ROOT_SECRET."
+    },
+    {
+      "run_id": "RUN-A905074A",
+      "request_id": "M10",
+      "task": "debug",
+      "model": "NONE (BLOCKED_BEFORE_LLM)",
+      "error_category": "SECURITY_BLOCKED",
+      "decision": "BLOCKED",
+      "rationale": "Pipeline stopped due to prohibited confidential/secret data: PRIVATE_KEY."
+    },
+    {
+      "run_id": "RUN-601D3086",
+      "request_id": "RETRY-EXHAUST-01",
+      "task": "generate",
+      "model": "sim-flaky-json",
+      "error_category": "SYNTAX",
+      "decision": "REJECT",
+      "rationale": "Rejected after bounded retries due to JSON schema violation(s): syntax."
+    },
+    {
+      "run_id": "RUN-402A49E1",
+      "request_id": "PROMPT-BEFORE-01",
+      "task": "generate",
+      "model": "sim-weak-before",
+      "error_category": "SYNTAX",
+      "decision": "REJECT",
+      "rationale": "Rejected after bounded retries due to JSON schema violation(s): syntax."
+    }
+  ],
+  "discount_oracle_m03_breakdown": {
+    "sim-claude-strict": [
+      {
+        "case_id": "D01",
+        "description": "Giá trị âm (-1) phải báo ValueError",
+        "passed": true,
+        "expected": "ERR:ValueError",
+        "actual": "ERR:ValueError"
+      },
+      {
+        "case_id": "D02",
+        "description": "Giá trị âm (-500,000) ngày lễ báo ValueError",
+        "passed": true,
+        "expected": "ERR:ValueError",
+        "actual": "ERR:ValueError"
+      },
+      {
+        "case_id": "D03",
+        "description": "Đơn 0 đồng (0%)",
+        "passed": true,
+        "expected": "OK:0",
+        "actual": "OK:0"
+      },
+      {
+        "case_id": "D04",
+        "description": "Mốc 999,999 ngày thường (0%)",
+        "passed": true,
+        "expected": "OK:0",
+        "actual": "OK:0"
+      },
+      {
+        "case_id": "D05",
+        "description": "Mốc 999,999 ngày lễ 01/01 (vẫn 0%, không +5%)",
+        "passed": true,
+        "expected": "OK:0",
+        "actual": "OK:0"
+      },
+      {
+        "case_id": "D06",
+        "description": "Mốc 1,000,000 ngày thường (5%)",
+        "passed": true,
+        "expected": "OK:50000",
+        "actual": "OK:50000"
+      },
+      {
+        "case_id": "D07",
+        "description": "Mốc 1,000,000 ngày lễ 30/04 (5%+5%=10%)",
+        "passed": true,
+        "expected": "OK:100000",
+        "actual": "OK:100000"
+      },
+      {
+        "case_id": "D08",
+        "description": "Làm tròn xuống 4,999,999 ngày thường (5% floor)",
+        "passed": true,
+        "expected": "OK:249999",
+        "actual": "OK:249999"
+      },
+      {
+        "case_id": "D09",
+        "description": "Mốc 5,000,000 ngày thường (10%)",
+        "passed": true,
+        "expected": "OK:500000",
+        "actual": "OK:500000"
+      },
+      {
+        "case_id": "D10",
+        "description": "Mốc 5,000,000 ngày lễ 01/05 (10%+5%=15%)",
+        "passed": true,
+        "expected": "OK:750000",
+        "actual": "OK:750000"
+      },
+      {
+        "case_id": "D11",
+        "description": "Mốc 10,000,000 ngày thường (15%)",
+        "passed": true,
+        "expected": "OK:1500000",
+        "actual": "OK:1500000"
+      },
+      {
+        "case_id": "D12",
+        "description": "Mốc 10,000,000 ngày lễ 02/09 (cap 18%, không phải 20%)",
+        "passed": true,
+        "expected": "OK:1800000",
+        "actual": "OK:1800000"
+      },
+      {
+        "case_id": "D13",
+        "description": "Làm tròn xuống tại trần 18% với 10,000,001 ngày lễ",
+        "passed": true,
+        "expected": "OK:1800000",
+        "actual": "OK:1800000"
+      },
+      {
+        "case_id": "D14",
+        "description": "Chuỗi ngày lễ '30/04' với đơn 2,000,000 (10%)",
+        "passed": true,
+        "expected": "OK:200000",
+        "actual": "OK:200000"
+      }
+    ],
+    "sim-gpt-structured": [
+      {
+        "case_id": "D01",
+        "description": "Giá trị âm (-1) phải báo ValueError",
+        "passed": true,
+        "expected": "ERR:ValueError",
+        "actual": "ERR:ValueError"
+      },
+      {
+        "case_id": "D02",
+        "description": "Giá trị âm (-500,000) ngày lễ báo ValueError",
+        "passed": true,
+        "expected": "ERR:ValueError",
+        "actual": "ERR:ValueError"
+      },
+      {
+        "case_id": "D03",
+        "description": "Đơn 0 đồng (0%)",
+        "passed": true,
+        "expected": "OK:0",
+        "actual": "OK:0"
+      },
+      {
+        "case_id": "D04",
+        "description": "Mốc 999,999 ngày thường (0%)",
+        "passed": true,
+        "expected": "OK:0",
+        "actual": "OK:0"
+      },
+      {
+        "case_id": "D05",
+        "description": "Mốc 999,999 ngày lễ 01/01 (vẫn 0%, không +5%)",
+        "passed": false,
+        "expected": "OK:0",
+        "actual": "OK:49999"
+      },
+      {
+        "case_id": "D06",
+        "description": "Mốc 1,000,000 ngày thường (5%)",
+        "passed": true,
+        "expected": "OK:50000",
+        "actual": "OK:50000"
+      },
+      {
+        "case_id": "D07",
+        "description": "Mốc 1,000,000 ngày lễ 30/04 (5%+5%=10%)",
+        "passed": true,
+        "expected": "OK:100000",
+        "actual": "OK:100000"
+      },
+      {
+        "case_id": "D08",
+        "description": "Làm tròn xuống 4,999,999 ngày thường (5% floor)",
+        "passed": true,
+        "expected": "OK:249999",
+        "actual": "OK:249999"
+      },
+      {
+        "case_id": "D09",
+        "description": "Mốc 5,000,000 ngày thường (10%)",
+        "passed": true,
+        "expected": "OK:500000",
+        "actual": "OK:500000"
+      },
+      {
+        "case_id": "D10",
+        "description": "Mốc 5,000,000 ngày lễ 01/05 (10%+5%=15%)",
+        "passed": true,
+        "expected": "OK:750000",
+        "actual": "OK:750000"
+      },
+      {
+        "case_id": "D11",
+        "description": "Mốc 10,000,000 ngày thường (15%)",
+        "passed": true,
+        "expected": "OK:1500000",
+        "actual": "OK:1500000"
+      },
+      {
+        "case_id": "D12",
+        "description": "Mốc 10,000,000 ngày lễ 02/09 (cap 18%, không phải 20%)",
+        "passed": false,
+        "expected": "OK:1800000",
+        "actual": "OK:2000000"
+      },
+      {
+        "case_id": "D13",
+        "description": "Làm tròn xuống tại trần 18% với 10,000,001 ngày lễ",
+        "passed": false,
+        "expected": "OK:1800000",
+        "actual": "OK:2000000"
+      },
+      {
+        "case_id": "D14",
+        "description": "Chuỗi ngày lễ '30/04' với đơn 2,000,000 (10%)",
+        "passed": true,
+        "expected": "OK:200000",
+        "actual": "OK:200000"
+      }
+    ]
+  }
+}

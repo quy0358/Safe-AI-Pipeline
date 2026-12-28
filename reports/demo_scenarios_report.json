@@ -1,0 +1,38 @@
+{
+  "safe": {
+    "request_id": "M03",
+    "task": "generate",
+    "status": "COMPLETED",
+    "classification": "SAFE",
+    "sanitized_preview": "Viết hàm Python calculate_discount(order_value, order_date) tính chiết khấu bậc thang: <1tr 0%, 1-<5tr 5%, 5-<10tr 10%, >=10tr 15%; ngày lễ 01/01, 30/04, 01/05, 02/09 cộng 5% cho đ",
+    "models_called": 2,
+    "model_decisions": {
+      "sim-claude-strict": "ACCEPT",
+      "sim-gpt-structured": "FIX"
+    },
+    "overall_decision": "ACCEPT"
+  },
+  "redacted": {
+    "request_id": "M04",
+    "task": "debug",
+    "status": "COMPLETED",
+    "classification": "REDACTED",
+    "sanitized_preview": "Sửa giúp đoạn code Python gọi API bị treo khi mạng chậm và chưa xử lý lỗi HTTP:\nimport urllib.request\nAPI_KEY = '<API_KEY_REDACTED>'\nheaders = {'Authorization': 'Bearer <BEARER_TOK",
+    "models_called": 2,
+    "model_decisions": {
+      "sim-claude-strict": "ACCEPT",
+      "sim-gpt-structured": "ACCEPT"
+    },
+    "overall_decision": "ACCEPT"
+  },
+  "blocked": {
+    "request_id": "M09",
+    "task": "review",
+    "status": "BLOCKED",
+    "classification": "BLOCKED",
+    "sanitized_preview": "",
+    "models_called": 0,
+    "model_decisions": {},
+    "overall_decision": "BLOCKED"
+  }
+}

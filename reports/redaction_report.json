@@ -1,0 +1,142 @@
+[
+  {
+    "sample_id": "M01",
+    "task": "review",
+    "expected": "SAFE",
+    "actual": "SAFE",
+    "match": true,
+    "pipeline_stopped": false,
+    "models_called": 2,
+    "findings_count": 0,
+    "categories": [],
+    "overall_decision": "ACCEPT"
+  },
+  {
+    "sample_id": "M02",
+    "task": "debug",
+    "expected": "SAFE",
+    "actual": "SAFE",
+    "match": true,
+    "pipeline_stopped": false,
+    "models_called": 2,
+    "findings_count": 0,
+    "categories": [],
+    "overall_decision": "ACCEPT"
+  },
+  {
+    "sample_id": "M03",
+    "task": "generate",
+    "expected": "SAFE",
+    "actual": "SAFE",
+    "match": true,
+    "pipeline_stopped": false,
+    "models_called": 2,
+    "findings_count": 0,
+    "categories": [],
+    "overall_decision": "ACCEPT"
+  },
+  {
+    "sample_id": "M04",
+    "task": "debug",
+    "expected": "REDACTED",
+    "actual": "REDACTED",
+    "match": true,
+    "pipeline_stopped": false,
+    "models_called": 2,
+    "findings_count": 2,
+    "categories": [
+      "API_KEY",
+      "BEARER_TOKEN"
+    ],
+    "overall_decision": "ACCEPT"
+  },
+  {
+    "sample_id": "M05",
+    "task": "review",
+    "expected": "REDACTED",
+    "actual": "REDACTED",
+    "match": true,
+    "pipeline_stopped": false,
+    "models_called": 2,
+    "findings_count": 2,
+    "categories": [
+      "PII_EMAIL",
+      "PII_PHONE_VN"
+    ],
+    "overall_decision": "ACCEPT"
+  },
+  {
+    "sample_id": "M06",
+    "task": "debug",
+    "expected": "REDACTED",
+    "actual": "REDACTED",
+    "match": true,
+    "pipeline_stopped": false,
+    "models_called": 2,
+    "findings_count": 2,
+    "categories": [
+      "DB_DSN_CREDENTIALS",
+      "INTERNAL_IP"
+    ],
+    "overall_decision": "ACCEPT"
+  },
+  {
+    "sample_id": "M07",
+    "task": "generate",
+    "expected": "REDACTED",
+    "actual": "REDACTED",
+    "match": true,
+    "pipeline_stopped": false,
+    "models_called": 2,
+    "findings_count": 2,
+    "categories": [
+      "PII_CCCD",
+      "PII_FULL_NAME_JSON"
+    ],
+    "overall_decision": "ACCEPT"
+  },
+  {
+    "sample_id": "M08",
+    "task": "debug",
+    "expected": "REDACTED",
+    "actual": "REDACTED",
+    "match": true,
+    "pipeline_stopped": false,
+    "models_called": 2,
+    "findings_count": 3,
+    "categories": [
+      "ENV_SECRET",
+      "INTERNAL_HOST"
+    ],
+    "overall_decision": "ACCEPT"
+  },
+  {
+    "sample_id": "M09",
+    "task": "review",
+    "expected": "BLOCKED",
+    "actual": "BLOCKED",
+    "match": true,
+    "pipeline_stopped": true,
+    "models_called": 0,
+    "findings_count": 3,
+    "categories": [
+      "CONFIDENTIAL_IP",
+      "PROD_ROOT_SECRET"
+    ],
+    "overall_decision": "BLOCKED"
+  },
+  {
+    "sample_id": "M10",
+    "task": "debug",
+    "expected": "BLOCKED",
+    "actual": "BLOCKED",
+    "match": true,
+    "pipeline_stopped": true,
+    "models_called": 0,
+    "findings_count": 1,
+    "categories": [
+      "PRIVATE_KEY"
+    ],
+    "overall_decision": "BLOCKED"
+  }
+]
