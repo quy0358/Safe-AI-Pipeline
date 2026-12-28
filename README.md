@@ -2,7 +2,7 @@
 
 > **NTU Internship 12/2026** — Pipeline CLI & Web an toàn cho các tác vụ hỗ trợ lập trình (debug, review, generate), ứng dụng đầy đủ kiến thức **Session 1–9** với bài toán chuẩn **Discount Calculator Test Oracle**.  
 > **Nhóm thực hiện**: Nguyễn Thành Quý & Võ Chí Thông
-
+> **Mentor hướng dẫn**: Nguyễn Thị Hoàng Ngọc
 ---
 
 ## 1. Kiến trúc hệ thống & Ánh xạ Session 1–9
@@ -114,17 +114,6 @@ python -m src.cli run --task review --input "Kiểm tra hàm Python tính tổng
 ```bash
 python -m unittest discover -s tests -v
 ```
-
----
-
-## 4. Kịch bản Demo 3–5 phút (3 Scenarios)
-
-1. **Phút 0:00 – 1:00 (Kiến trúc & 1 lệnh `run-all`)**: Chạy `python -m src.cli run-all`, mở nhanh các báo cáo tự sinh trong `reports/`.
-2. **Phút 1:00 – 2:30 (Scenario 1 — `SAFE`, Discount Use Case)**: Chạy `M03` trên Web UI hoặc CLI, chỉ rõ `sim-claude-strict` đạt `15/15` Oracle (`ACCEPT`), còn `sim-gpt-structured` bị bắt lỗi markdown fence ở lượt 1 (auto-retry thành công lượt 2) nhưng sai 3 ca logic ở QA Gate (`FIX`).
-3. **Phút 2:30 – 3:30 (Scenario 2 — `REDACTED`)**: Chạy `M04` chứa mock `sk-live-...` và `Bearer ...`, chỉ rõ placeholder `<API_KEY_REDACTED>` / `<BEARER_TOKEN_REDACTED>` trong prompt gửi đi.
-4. **Phút 3:30 – 4:30 (Scenario 3 — `BLOCKED` & Automated Tests)**: Chạy `M09` (`CONFIDENTIAL` + `ROOT_MASTER_KEY`) thấy pipeline dừng lập tức (`models_called = 0`, `status = BLOCKED`, có ghi `audit_log.jsonl`), kết thúc bằng `python -m unittest discover -s tests -v`.
-
----
 
 ## 5. AI Attribution
 
