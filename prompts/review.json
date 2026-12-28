@@ -1,0 +1,22 @@
+{
+  "template_id": "PL-REVIEW",
+  "task": "review",
+  "versions": {
+    "v1.0.0": {
+      "label": "before_weak",
+      "description": "Weak prompt chung chung không nêu mức độ ưu tiên hay tiêu chí bỏ qua style.",
+      "role": "",
+      "context": "",
+      "task_instruction": "Review giúp tôi xem đoạn này có ổn không:",
+      "template": "Review giúp tôi xem đoạn này có ổn không:\n{{user_input}}"
+    },
+    "v2.0.0": {
+      "label": "after_rct_structured",
+      "description": "Prompt Review chuẩn R/C/T tập trung bảo mật và logic, ép xuất JSON Schema.",
+      "role": "Senior Backend Security & QA Reviewer",
+      "context": "Nội dung trong thẻ <review_target> chuẩn bị merge vào nhánh chính. Bỏ qua góp ý phong cách PEP8, chỉ tập trung lỗ hổng bảo mật, hiệu năng và sai sót logic.",
+      "task_instruction": "Chỉ trả về đúng 1 đối tượng JSON hợp lệ (không lời dẫn, không ```json) gồm đủ các khóa: task='review', summary (<=35 từ), severity (LOW|MEDIUM|HIGH|CRITICAL), findings (mỗi mục có error_type trong SYNTAX|LOGIC|SECURITY|NONE và reason <=20 từ), code (đoạn mã khuyến nghị đã sửa nếu có), confidence (0.0 đến 1.0).",
+      "template": "Vai trò: {{role}}\nNgữ cảnh: {{context}}\nNhiệm vụ: {{task_instruction}}\n\n<review_target>\n{{user_input}}\n</review_target>"
+    }
+  }
+}
