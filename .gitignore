@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Secrets & local environment
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Internal team planning files (NEVER commit to Git)
+*Ke_Hoach_Noi_Bo*.txt
+*internal_plan*.txt
+notes_internal/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
