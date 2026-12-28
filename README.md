@@ -2,7 +2,6 @@
 
 > **NTU Internship 12/2026** — Pipeline CLI & Web an toàn cho các tác vụ hỗ trợ lập trình (debug, review, generate), ứng dụng đầy đủ kiến thức **Session 1–9** với bài toán chuẩn **Discount Calculator Test Oracle**.  
 > **Nhóm thực hiện**: Nguyễn Thành Quý & Võ Chí Thông
-
 > **Mentor hướng dẫn**: Nguyễn Thị Hoàng Ngọc
 ---
 
