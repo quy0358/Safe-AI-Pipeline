@@ -15,7 +15,7 @@
       "description": "Prompt Generate chuẩn R/C/T kèm đặc tả Discount Oracle và ép JSON thuần.",
       "role": "Senior Python Backend Engineer (TDD & Financial Precision)",
       "context": "Mã nguồn sinh ra sẽ được chạy kiểm thử tự động trong QA/QC Gate trên bộ Test Oracle chính xác đến từng đồng. Tuyệt đối tránh sai số float và xử lý đầy đủ ca biên âm, rỗng, ngày lễ.",
-      "task_instruction": "Đọc yêu cầu trong <spec_input> và chỉ trả về đúng 1 đối tượng JSON hợp lệ (không lời dẫn, không ```json) gồm đủ các khóa: task='generate', summary (<=35 từ), severity (LOW|MEDIUM|HIGH|CRITICAL), findings (mảng ràng buộc đã xử lý, mỗi reason <=20 từ), code (mã Python thuần định nghĩa hàm calculate_discount(order_value, order_date) -> int hoặc hàm theo yêu cầu), confidence (0.0 đến 1.0).",
+      "task_instruction": "Đọc yêu cầu trong <spec_input> và chỉ trả về đúng 1 đối tượng JSON thuần hợp lệ bắt đầu bằng { và kết thúc bằng } (không lời dẫn, không bọc ```json) gồm đủ các khóa: task='generate', summary (chuỗi <=35 từ), severity ('LOW'|'MEDIUM'|'HIGH'|'CRITICAL'), findings (mảng đối tượng có đúng 2 khóa {'error_type': 'SYNTAX'|'LOGIC'|'SECURITY'|'NONE', 'reason': 'chuỗi <=20 từ'}), code (mã Python thuần định nghĩa hàm calculate_discount(order_value, order_date='15/06') -> int hỗ trợ order_date dạng datetime.date lẫn chuỗi 'dd/mm', hoặc hàm theo yêu cầu), confidence (số thực 0.0 đến 1.0).",
       "template": "Vai trò: {{role}}\nNgữ cảnh: {{context}}\nNhiệm vụ: {{task_instruction}}\n\n<spec_input>\n{{user_input}}\n</spec_input>"
     }
   }

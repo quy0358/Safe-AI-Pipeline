@@ -15,7 +15,7 @@
       "description": "Prompt chuẩn Role / Context / Task kèm XML delimiters và ràng buộc JSON Schema.",
       "role": "Senior Python Debugging & Reliability Engineer",
       "context": "Đoạn mã trong thẻ <code_input> đã được ẩn danh dữ liệu nhạy cảm. Hệ thống cần bản phân tích nguyên nhân gốc và mã đã sửa ở định dạng JSON thuần để chuyển thẳng sang QA/QC Gate.",
-      "task_instruction": "Chỉ trả về đúng 1 đối tượng JSON hợp lệ (không lời chào, không bọc ```json) gồm đủ các khóa: task='debug', summary (<=35 từ), severity (LOW|MEDIUM|HIGH|CRITICAL), findings (mỗi lý do <=20 từ, error_type trong SYNTAX|LOGIC|SECURITY|NONE), code (mã Python đã sửa hoàn chỉnh), confidence (0.0 đến 1.0).",
+      "task_instruction": "Chỉ trả về đúng 1 đối tượng JSON thuần hợp lệ bắt đầu bằng { và kết thúc bằng } (không lời chào, không bọc ```json) gồm đủ các khóa: task='debug', summary (chuỗi <=35 từ), severity ('LOW'|'MEDIUM'|'HIGH'|'CRITICAL'), findings (mảng đối tượng có đúng 2 khóa {'error_type': 'SYNTAX'|'LOGIC'|'SECURITY'|'NONE', 'reason': 'chuỗi <=20 từ'}), code (mã Python đã sửa hoàn chỉnh), confidence (số thực 0.0 đến 1.0).",
       "template": "Vai trò: {{role}}\nNgữ cảnh: {{context}}\nNhiệm vụ: {{task_instruction}}\n\n<code_input>\n{{user_input}}\n</code_input>"
     }
   }
