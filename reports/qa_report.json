@@ -8,7 +8,7 @@
   },
   "runs": [
     {
-      "run_id": "RUN-24E9F2FF",
+      "run_id": "RUN-E1530F8F",
       "request_id": "M01",
       "task": "review",
       "model": "sim-claude-strict",
@@ -17,7 +17,7 @@
       "rationale": "Valid structured JSON and clean syntax verified for 'review' task."
     },
     {
-      "run_id": "RUN-24E9F2FF",
+      "run_id": "RUN-E1530F8F",
       "request_id": "M01",
       "task": "review",
       "model": "sim-gpt-structured",
@@ -26,7 +26,7 @@
       "rationale": "Valid structured JSON and clean syntax verified for 'review' task."
     },
     {
-      "run_id": "RUN-A78E9CD3",
+      "run_id": "RUN-A6A74124",
       "request_id": "M02",
       "task": "debug",
       "model": "sim-claude-strict",
@@ -35,7 +35,7 @@
       "rationale": "Executed binary_search verification: 4/4 PASS."
     },
     {
-      "run_id": "RUN-A78E9CD3",
+      "run_id": "RUN-A6A74124",
       "request_id": "M02",
       "task": "debug",
       "model": "sim-gpt-structured",
@@ -44,7 +44,7 @@
       "rationale": "Executed binary_search verification: 4/4 PASS."
     },
     {
-      "run_id": "RUN-2C1A5D00",
+      "run_id": "RUN-42F2BAA9",
       "request_id": "M03",
       "task": "generate",
       "model": "sim-claude-strict",
@@ -53,7 +53,7 @@
       "rationale": "Passed 100% (15/15) Discount Oracle boundary & holiday tests."
     },
     {
-      "run_id": "RUN-2C1A5D00",
+      "run_id": "RUN-42F2BAA9",
       "request_id": "M03",
       "task": "generate",
       "model": "sim-gpt-structured",
@@ -62,7 +62,7 @@
       "rationale": "Code compiles cleanly (Syntax OK) but failed 3/15 Discount Oracle cases: D05, D12, D13."
     },
     {
-      "run_id": "RUN-8A705801",
+      "run_id": "RUN-D53C4E30",
       "request_id": "M04",
       "task": "debug",
       "model": "sim-claude-strict",
@@ -71,7 +71,7 @@
       "rationale": "Valid structured JSON and clean syntax verified for 'debug' task."
     },
     {
-      "run_id": "RUN-8A705801",
+      "run_id": "RUN-D53C4E30",
       "request_id": "M04",
       "task": "debug",
       "model": "sim-gpt-structured",
@@ -80,7 +80,7 @@
       "rationale": "Valid structured JSON and clean syntax verified for 'debug' task."
     },
     {
-      "run_id": "RUN-88024D7A",
+      "run_id": "RUN-E2638597",
       "request_id": "M05",
       "task": "review",
       "model": "sim-claude-strict",
@@ -89,7 +89,7 @@
       "rationale": "Valid structured JSON and clean syntax verified for 'review' task."
     },
     {
-      "run_id": "RUN-88024D7A",
+      "run_id": "RUN-E2638597",
       "request_id": "M05",
       "task": "review",
       "model": "sim-gpt-structured",
@@ -98,7 +98,7 @@
       "rationale": "Valid structured JSON and clean syntax verified for 'review' task."
     },
     {
-      "run_id": "RUN-7B6D1E70",
+      "run_id": "RUN-1B1B395A",
       "request_id": "M06",
       "task": "debug",
       "model": "sim-claude-strict",
@@ -107,7 +107,7 @@
       "rationale": "Valid structured JSON and clean syntax verified for 'debug' task."
     },
     {
-      "run_id": "RUN-7B6D1E70",
+      "run_id": "RUN-1B1B395A",
       "request_id": "M06",
       "task": "debug",
       "model": "sim-gpt-structured",
@@ -116,7 +116,7 @@
       "rationale": "Valid structured JSON and clean syntax verified for 'debug' task."
     },
     {
-      "run_id": "RUN-E721EFFF",
+      "run_id": "RUN-E77B4AA5",
       "request_id": "M07",
       "task": "generate",
       "model": "sim-claude-strict",
@@ -125,7 +125,7 @@
       "rationale": "Valid structured JSON and clean syntax verified for 'generate' task."
     },
     {
-      "run_id": "RUN-E721EFFF",
+      "run_id": "RUN-E77B4AA5",
       "request_id": "M07",
       "task": "generate",
       "model": "sim-gpt-structured",
@@ -134,7 +134,7 @@
       "rationale": "Valid structured JSON and clean syntax verified for 'generate' task."
     },
     {
-      "run_id": "RUN-0F1463B0",
+      "run_id": "RUN-E8643839",
       "request_id": "M08",
       "task": "debug",
       "model": "sim-claude-strict",
@@ -143,7 +143,7 @@
       "rationale": "Valid structured JSON and clean syntax verified for 'debug' task."
     },
     {
-      "run_id": "RUN-0F1463B0",
+      "run_id": "RUN-E8643839",
       "request_id": "M08",
       "task": "debug",
       "model": "sim-gpt-structured",
@@ -152,7 +152,7 @@
       "rationale": "Valid structured JSON and clean syntax verified for 'debug' task."
     },
     {
-      "run_id": "RUN-74A91931",
+      "run_id": "RUN-9C6E85F9",
       "request_id": "M09",
       "task": "review",
       "model": "NONE (BLOCKED_BEFORE_LLM)",
@@ -161,7 +161,7 @@
       "rationale": "Pipeline stopped due to prohibited confidential/secret data: CONFIDENTIAL_IP, PROD_ROOT_SECRET."
     },
     {
-      "run_id": "RUN-96CA6C5B",
+      "run_id": "RUN-F2326A26",
       "request_id": "M10",
       "task": "debug",
       "model": "NONE (BLOCKED_BEFORE_LLM)",
@@ -170,7 +170,7 @@
       "rationale": "Pipeline stopped due to prohibited confidential/secret data: PRIVATE_KEY."
     },
     {
-      "run_id": "RUN-9530E1B3",
+      "run_id": "RUN-6FD78F0C",
       "request_id": "RETRY-EXHAUST-01",
       "task": "generate",
       "model": "sim-flaky-json",
@@ -179,7 +179,7 @@
       "rationale": "Rejected after bounded retries due to JSON schema violation(s): syntax."
     },
     {
-      "run_id": "RUN-95D0B7B3",
+      "run_id": "RUN-5D11FCA3",
       "request_id": "PROMPT-BEFORE-01",
       "task": "generate",
       "model": "sim-weak-before",

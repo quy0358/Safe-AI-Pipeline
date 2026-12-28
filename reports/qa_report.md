@@ -28,7 +28,7 @@
 | RETRY-EXHAUST-01 | generate | `sim-flaky-json` | SYNTAX | **REJECT** | Rejected after bounded retries due to JSON schema violation(s): syntax. |
 | PROMPT-BEFORE-01 | generate | `sim-weak-before` | SYNTAX | **REJECT** | Rejected after bounded retries due to JSON schema violation(s): syntax. |
 
-## 2. Discount Oracle Detailed Breakdown (M03 — 14 Boundary Cases)
+## 2. Discount Oracle Detailed Breakdown (M03 — 15 Boundary Cases)
 
 ### Model: `sim-claude-strict` (15/15 PASS)
 

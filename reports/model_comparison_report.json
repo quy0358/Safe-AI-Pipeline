@@ -10,7 +10,7 @@
     "qa_error_category": "NONE",
     "oracle_score": "1/1",
     "decision": "ACCEPT",
-    "latency_ms": 0.03
+    "latency_ms": 0.11
   },
   {
     "request_id": "M01",
@@ -23,7 +23,7 @@
     "qa_error_category": "NONE",
     "oracle_score": "1/1",
     "decision": "ACCEPT",
-    "latency_ms": 0.02
+    "latency_ms": 0.1
   },
   {
     "request_id": "M02",
@@ -36,7 +36,7 @@
     "qa_error_category": "NONE",
     "oracle_score": "4/4",
     "decision": "ACCEPT",
-    "latency_ms": 0.03
+    "latency_ms": 0.14
   },
   {
     "request_id": "M02",
@@ -49,7 +49,7 @@
     "qa_error_category": "NONE",
     "oracle_score": "4/4",
     "decision": "ACCEPT",
-    "latency_ms": 0.02
+    "latency_ms": 0.11
   },
   {
     "request_id": "M03",
@@ -62,7 +62,7 @@
     "qa_error_category": "NONE",
     "oracle_score": "15/15",
     "decision": "ACCEPT",
-    "latency_ms": 0.03
+    "latency_ms": 0.1
   },
   {
     "request_id": "M03",
@@ -75,74 +75,74 @@
     "qa_error_category": "LOGIC",
     "oracle_score": "12/15",
     "decision": "FIX",
+    "latency_ms": 0.19
+  },
+  {
+    "request_id": "M04",
+    "task": "debug",
+    "prompt_version": "v2.0.0",
+    "model": "sim-claude-strict",
+    "provider": "offline-sim-anthropic",
+    "attempts": 1,
+    "json_valid": true,
+    "qa_error_category": "NONE",
+    "oracle_score": "1/1",
+    "decision": "ACCEPT",
+    "latency_ms": 0.09
+  },
+  {
+    "request_id": "M04",
+    "task": "debug",
+    "prompt_version": "v2.0.0",
+    "model": "sim-gpt-structured",
+    "provider": "offline-sim-openai",
+    "attempts": 1,
+    "json_valid": true,
+    "qa_error_category": "NONE",
+    "oracle_score": "1/1",
+    "decision": "ACCEPT",
+    "latency_ms": 0.04
+  },
+  {
+    "request_id": "M05",
+    "task": "review",
+    "prompt_version": "v2.0.0",
+    "model": "sim-claude-strict",
+    "provider": "offline-sim-anthropic",
+    "attempts": 1,
+    "json_valid": true,
+    "qa_error_category": "NONE",
+    "oracle_score": "1/1",
+    "decision": "ACCEPT",
+    "latency_ms": 0.03
+  },
+  {
+    "request_id": "M05",
+    "task": "review",
+    "prompt_version": "v2.0.0",
+    "model": "sim-gpt-structured",
+    "provider": "offline-sim-openai",
+    "attempts": 1,
+    "json_valid": true,
+    "qa_error_category": "NONE",
+    "oracle_score": "1/1",
+    "decision": "ACCEPT",
+    "latency_ms": 0.02
+  },
+  {
+    "request_id": "M06",
+    "task": "debug",
+    "prompt_version": "v2.0.0",
+    "model": "sim-claude-strict",
+    "provider": "offline-sim-anthropic",
+    "attempts": 1,
+    "json_valid": true,
+    "qa_error_category": "NONE",
+    "oracle_score": "1/1",
+    "decision": "ACCEPT",
     "latency_ms": 0.05
   },
   {
-    "request_id": "M04",
-    "task": "debug",
-    "prompt_version": "v2.0.0",
-    "model": "sim-claude-strict",
-    "provider": "offline-sim-anthropic",
-    "attempts": 1,
-    "json_valid": true,
-    "qa_error_category": "NONE",
-    "oracle_score": "1/1",
-    "decision": "ACCEPT",
-    "latency_ms": 0.03
-  },
-  {
-    "request_id": "M04",
-    "task": "debug",
-    "prompt_version": "v2.0.0",
-    "model": "sim-gpt-structured",
-    "provider": "offline-sim-openai",
-    "attempts": 1,
-    "json_valid": true,
-    "qa_error_category": "NONE",
-    "oracle_score": "1/1",
-    "decision": "ACCEPT",
-    "latency_ms": 0.02
-  },
-  {
-    "request_id": "M05",
-    "task": "review",
-    "prompt_version": "v2.0.0",
-    "model": "sim-claude-strict",
-    "provider": "offline-sim-anthropic",
-    "attempts": 1,
-    "json_valid": true,
-    "qa_error_category": "NONE",
-    "oracle_score": "1/1",
-    "decision": "ACCEPT",
-    "latency_ms": 0.03
-  },
-  {
-    "request_id": "M05",
-    "task": "review",
-    "prompt_version": "v2.0.0",
-    "model": "sim-gpt-structured",
-    "provider": "offline-sim-openai",
-    "attempts": 1,
-    "json_valid": true,
-    "qa_error_category": "NONE",
-    "oracle_score": "1/1",
-    "decision": "ACCEPT",
-    "latency_ms": 0.02
-  },
-  {
-    "request_id": "M06",
-    "task": "debug",
-    "prompt_version": "v2.0.0",
-    "model": "sim-claude-strict",
-    "provider": "offline-sim-anthropic",
-    "attempts": 1,
-    "json_valid": true,
-    "qa_error_category": "NONE",
-    "oracle_score": "1/1",
-    "decision": "ACCEPT",
-    "latency_ms": 0.02
-  },
-  {
     "request_id": "M06",
     "task": "debug",
     "prompt_version": "v2.0.0",
@@ -153,7 +153,7 @@
     "qa_error_category": "NONE",
     "oracle_score": "1/1",
     "decision": "ACCEPT",
-    "latency_ms": 0.02
+    "latency_ms": 0.04
   },
   {
     "request_id": "M07",
@@ -166,7 +166,7 @@
     "qa_error_category": "NONE",
     "oracle_score": "1/1",
     "decision": "ACCEPT",
-    "latency_ms": 0.02
+    "latency_ms": 0.05
   },
   {
     "request_id": "M07",
@@ -179,7 +179,7 @@
     "qa_error_category": "NONE",
     "oracle_score": "1/1",
     "decision": "ACCEPT",
-    "latency_ms": 0.02
+    "latency_ms": 0.03
   },
   {
     "request_id": "M08",
@@ -192,7 +192,7 @@
     "qa_error_category": "NONE",
     "oracle_score": "1/1",
     "decision": "ACCEPT",
-    "latency_ms": 0.02
+    "latency_ms": 0.06
   },
   {
     "request_id": "M08",
@@ -218,7 +218,7 @@
     "qa_error_category": "SYNTAX",
     "oracle_score": "0/0",
     "decision": "REJECT",
-    "latency_ms": 0.03
+    "latency_ms": 0.07
   },
   {
     "request_id": "PROMPT-BEFORE-01",
@@ -231,6 +231,6 @@
     "qa_error_category": "SYNTAX",
     "oracle_score": "0/0",
     "decision": "REJECT",
-    "latency_ms": 0.02
+    "latency_ms": 0.03
   }
 ]

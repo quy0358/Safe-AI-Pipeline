@@ -440,7 +440,8 @@ class SafeAIPipeline:
                 f"| {row['request_id']} | {row['task']} | `{row['model']}` | {row['error_category']} | "
                 f"**{row['decision']}** | {row['rationale']} |"
             )
-        qa_md_lines += ["", "## 2. Discount Oracle Detailed Breakdown (M03 — 14 Boundary Cases)"]
+        oracle_case_count = len(next(iter(discount_detail.values()), []))
+        qa_md_lines += ["", f"## 2. Discount Oracle Detailed Breakdown (M03 — {oracle_case_count} Boundary Cases)"]
         for model_name, cases in discount_detail.items():
             passed = sum(1 for c in cases if c["passed"])
             qa_md_lines += [
