@@ -61,8 +61,13 @@ HTML_PAGE = r"""<!DOCTYPE html>
           </select>
         </label>
         <label>Models:
-          <input id="models" value="sim-claude-strict,sim-gpt-structured" size="34" />
+          <input id="models" value="sim-claude-strict,sim-gpt-structured" size="38" />
         </label>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px">
+          <input type="checkbox" id="liveMode" onchange="toggleLiveMode()" />
+          <span>Live API (.env)</span>
+        </label>
+        <span id="liveHint" style="font-size:12px;color:var(--muted)"></span>
       </div>
       <div class="row">
         <span style="font-size:12px;color:var(--muted)">Demo nhanh 3 kịch bản:</span>
@@ -89,6 +94,25 @@ HTML_PAGE = r"""<!DOCTYPE html>
       redacted: { task: 'debug', text: "Sửa đoạn code gọi API bị treo:\nAPI_KEY = 'sk-live-mock998877665544'\nheaders = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiJ9.mocktokenpayload123'}\nemail = 'minh.nguyen@novapay.vn'" },
       blocked: { task: 'review', text: 'CONFIDENTIAL - TÀI LIỆU MẬT: Review kiến trúc lõi chống gian lận cùng ROOT_MASTER_KEY=mk_mock_root_0001.' }
     };
+    let LIVE_DEFAULTS = ['gemini:gemini-3.5-flash-lite', 'groq:openai/gpt-oss-120b'];
+    async function loadConfig() {
+      try {
+        const res = await fetch('/api/config');
+        const cfg = await res.json();
+        if (cfg.live_models && cfg.live_models.length) {
+          LIVE_DEFAULTS = cfg.live_models;
+          document.getElementById('liveHint').textContent = `(.env sẵn sàng: ${cfg.live_models.length} API)`;
+          document.getElementById('liveHint').style.color = '#86efac';
+        } else {
+          document.getElementById('liveHint').textContent = '(chưa cấu hình key trong .env)';
+        }
+      } catch (e) {}
+    }
+    loadConfig();
+    function toggleLiveMode() {
+      const live = document.getElementById('liveMode').checked;
+      document.getElementById('models').value = live ? LIVE_DEFAULTS.join(',') : 'sim-claude-strict,sim-gpt-structured';
+    }
     function loadPreset(k) {
       document.getElementById('task').value = PRESETS[k].task;
       document.getElementById('userInput').value = PRESETS[k].text;
@@ -99,11 +123,19 @@ HTML_PAGE = r"""<!DOCTYPE html>
         task: document.getElementById('task').value,
         prompt_version: document.getElementById('version').value,
         models: document.getElementById('models').value.split(',').map(s => s.trim()).filter(Boolean),
+        live_mode: document.getElementById('liveMode').checked,
         user_input: document.getElementById('userInput').value
       };
+      document.getElementById('resultBox').style.display = 'block';
+      document.getElementById('summaryHeader').innerHTML = '<strong>Đang chạy Pipeline...</strong>';
+      document.getElementById('modelsGrid').innerHTML = '';
       const res = await fetch('/api/run', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body) });
       const data = await res.json();
-      document.getElementById('resultBox').style.display = 'block';
+      if (!res.ok || data.error) {
+        document.getElementById('summaryHeader').innerHTML = `<span class="badge REJECT">ERROR</span> <span style="color:#fca5a5">${data.error || 'Request failed'}</span>`;
+        document.getElementById('rawJson').textContent = JSON.stringify(data, null, 2);
+        return;
+      }
       document.getElementById('summaryHeader').innerHTML =
         `<strong>Run:</strong> ${data.run_id} &nbsp;|&nbsp; ` +
         `<strong>Redaction:</strong> <span class="badge ${data.redaction.classification}">${data.redaction.classification}</span> &nbsp;|&nbsp; ` +
@@ -113,7 +145,8 @@ HTML_PAGE = r"""<!DOCTYPE html>
       grid.innerHTML = (data.model_outcomes || []).map(m =>
         `<div class="card" style="background:#0f172a">` +
         `<div style="display:flex;justify-content:space-between;align-items:center"><strong>${m.model_name}</strong><span class="badge ${m.final_decision}">${m.final_decision}</span></div>` +
-        `<p style="font-size:12px;color:#94a3b8;margin:6px 0">Attempts: ${m.attempts_used} | JSON Valid: ${m.validation.valid} | QA: ${m.qa.error_category} (${m.qa.logic_tests_passed}/${m.qa.logic_tests_total})</p>` +
+        `<p style="font-size:12px;color:#93c5fd;margin:4px 0">Provider: ${m.provider} | Latency: ${m.latency_ms_total} ms</p>` +
+        `<p style="font-size:12px;color:#94a3b8;margin:4px 0">Attempts: ${m.attempts_used} | JSON Valid: ${m.validation.valid} | QA: ${m.qa.error_category} (${m.qa.logic_tests_passed}/${m.qa.logic_tests_total})</p>` +
         `<p style="font-size:12px;margin:4px 0">${m.qa.rationale}</p>` +
         `</div>`
       ).join('') || '<p style="color:#fca5a5;font-size:13px">Pipeline đã dừng trước bước gọi LLM để bảo vệ dữ liệu.</p>';
@@ -146,6 +179,13 @@ class PipelineRequestHandler(BaseHTTPRequestHandler):
             self._send(200, "text/html; charset=utf-8", HTML_PAGE.encode("utf-8"))
         elif self.path == "/api/health":
             self._send(200, "application/json", json.dumps({"status": "ok"}).encode("utf-8"))
+        elif self.path == "/api/config":
+            live_models = PIPELINE.runner.configured_live_models()
+            self._send(
+                200,
+                "application/json",
+                json.dumps({"live_ready": len(live_models) > 0, "live_models": live_models}).encode("utf-8"),
+            )
         else:
             self._send(404, "application/json", json.dumps({"error": "Not found"}).encode("utf-8"))
 
@@ -153,16 +193,20 @@ class PipelineRequestHandler(BaseHTTPRequestHandler):
         length = int(self.headers.get("Content-Length", "0"))
         raw = self.rfile.read(length) if length else b"{}"
         if self.path == "/api/run":
-            body = json.loads(raw.decode("utf-8"))
-            req = CodingRequest(
-                request_id="WEB-REQ",
-                task=body.get("task", "generate"),
-                user_input=body.get("user_input", ""),
-                prompt_version=body.get("prompt_version", "v2.0.0"),
-                models=body.get("models") or ["sim-claude-strict", "sim-gpt-structured"],
-            )
-            rec = PIPELINE.run(req, log_audit=True)
-            self._send(200, "application/json; charset=utf-8", json.dumps(rec.to_dict(), ensure_ascii=False).encode("utf-8"))
+            try:
+                body = json.loads(raw.decode("utf-8"))
+                req = CodingRequest(
+                    request_id="WEB-REQ",
+                    task=body.get("task", "generate"),
+                    user_input=body.get("user_input", ""),
+                    prompt_version=body.get("prompt_version", "v2.0.0"),
+                    models=body.get("models") or ["sim-claude-strict", "sim-gpt-structured"],
+                    live_mode=bool(body.get("live_mode", False)),
+                )
+                rec = PIPELINE.run(req, log_audit=True)
+                self._send(200, "application/json; charset=utf-8", json.dumps(rec.to_dict(), ensure_ascii=False).encode("utf-8"))
+            except Exception as exc:
+                self._send(400, "application/json; charset=utf-8", json.dumps({"error": str(exc)}, ensure_ascii=False).encode("utf-8"))
         elif self.path == "/api/run-all":
             summary = PIPELINE.run_full_benchmark(reset_audit=True)
             self._send(200, "application/json; charset=utf-8", json.dumps(summary, ensure_ascii=False).encode("utf-8"))

@@ -1,12 +1,82 @@
 """End-to-End Integration Tests covering 3 demo scenarios, >= 2 models, and pipeline-generated reports."""
+import io
+import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
+from src.models import CodingRequest
 from src.pipeline import SafeAIPipeline
+from src.runner.model_runner import PERFECT_DISCOUNT_CODE
+
+
+class _FakeHTTPResponse:
+    def __init__(self, payload: dict) -> None:
+        self._raw = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+
+    def read(self) -> bytes:
+        return self._raw
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc, tb):
+        return False
 
 
 class TestEndToEndPipeline(unittest.TestCase):
+    def test_live_api_adapters_gemini_and_groq_with_mock_http(self) -> None:
+        valid_output = json.dumps(
+            {
+                "task": "generate",
+                "summary": "Sinh ham calculate_discount chuan Decimal theo quy tac.",
+                "severity": "LOW",
+                "findings": [{"error_type": "NONE", "reason": "Dat du 15 ca bien."}],
+                "code": PERFECT_DISCOUNT_CODE.strip(),
+                "confidence": 0.95,
+            },
+            ensure_ascii=False,
+        )
+        seen_urls = []
+        seen_user_agents = []
+
+        def fake_urlopen(req, timeout=45):
+            seen_urls.append(req.full_url)
+            seen_user_agents.append(req.get_header("User-agent"))
+            if "generativelanguage.googleapis.com" in req.full_url:
+                return _FakeHTTPResponse({"candidates": [{"content": {"parts": [{"text": valid_output}]}}]})
+            return _FakeHTTPResponse({"choices": [{"message": {"content": valid_output}}]})
+
+        env_vars = {
+            "GEMINI_API_KEY": "test-gemini-mock-key-00001",
+            "GROQ_API_KEY": "test-groq-mock-key-00002",
+        }
+        with tempfile.TemporaryDirectory() as tmpdir:
+            with patch.dict(os.environ, env_vars, clear=False), patch("urllib.request.urlopen", side_effect=fake_urlopen):
+                pipeline = SafeAIPipeline(reports_dir=Path(tmpdir))
+                rec = pipeline.run(
+                    CodingRequest(
+                        request_id="LIVE-TEST-01",
+                        task="generate",
+                        user_input="Viết hàm calculate_discount đúng quy tắc chiết khấu và ngày lễ.",
+                        models=["gemini:gemini-2.5-flash", "groq:llama-3.3-70b-versatile"],
+                        live_mode=True,
+                    ),
+                    log_audit=True,
+                )
+                self.assertEqual(rec.status, "COMPLETED")
+                self.assertEqual(rec.overall_decision, "ACCEPT")
+                self.assertEqual(len(rec.model_outcomes), 2)
+                self.assertEqual(rec.model_outcomes[0].provider, "live-gemini")
+                self.assertEqual(rec.model_outcomes[1].provider, "live-groq")
+                self.assertEqual(rec.model_outcomes[0].qa.logic_tests_passed, 15)
+                self.assertEqual(rec.model_outcomes[1].qa.logic_tests_passed, 15)
+                self.assertTrue(all(ua == "Safe-AI-Pipeline/1.0" for ua in seen_user_agents))
+                self.assertTrue(any("generativelanguage.googleapis.com" in u for u in seen_urls))
+                self.assertTrue(any("api.groq.com/openai/v1/chat/completions" in u for u in seen_urls))
+
     def test_full_benchmark_generates_all_mandatory_reports(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
             tmp_reports = Path(tmpdir)

@@ -12,7 +12,7 @@ from src.guard.input_guard import InputGuard
 from src.models import ModelResponse
 
 
-def load_dotenv(env_path: Path | None = None) -> Dict[str, str]:
+def load_dotenv(env_path: Path | None = None, override: bool = False) -> Dict[str, str]:
     """Lightweight .env loader without external dependencies."""
     path = env_path or (Path(__file__).resolve().parents[2] / ".env")
     loaded: Dict[str, str] = {}
@@ -24,10 +24,22 @@ def load_dotenv(env_path: Path | None = None) -> Dict[str, str]:
             continue
         k, v = line.split("=", 1)
         k, v = k.strip(), v.strip().strip('"').strip("'")
-        if k and k not in os.environ:
+        if not k:
+            continue
+        if k.endswith("_API_KEY") and not _is_real_key(v):
+            continue
+        if override or k not in os.environ:
             os.environ[k] = v
             loaded[k] = v
     return loaded
+
+
+def _is_real_key(value: str) -> bool:
+    v = (value or "").strip()
+    if not v or len(v) < 10:
+        return False
+    upper = v.upper()
+    return not (upper.startswith("YOUR_") or upper.startswith("DAN_KEY_") or "REPLACE_ME" in upper)
 
 
 # --- Reference code snippets emitted by offline benchmark profiles ---
@@ -146,13 +158,32 @@ class ModelRunner:
       - `sim-flaky-json`      : Always returns malformed JSON (tests bounded retry -> REJECT gate).
       - `sim-weak-before`     : Simulates verbose prose response when fed a v1.0.0 Weak Prompt.
     Supported live API prefixes (when `live_mode=True` and `.env` is configured):
-      - `openai:<model>`      (OpenAI / OpenRouter / Groq / Ollama OpenAI-compatible)
+      - `gemini:<model>`      (Google Gemini REST API - Free tier supported)
+      - `groq:<model>`        (Groq OpenAI-compatible API - Free tier supported)
+      - `openrouter:<model>`  (OpenRouter OpenAI-compatible API - :free models supported)
+      - `openai:<model>`      (OpenAI / custom OPENAI_BASE_URL / Ollama)
       - `anthropic:<model>`   (Anthropic Messages API)
-      - `gemini:<model>`      (Google Gemini REST API)
     """
 
     def __init__(self) -> None:
         load_dotenv()
+
+    def configured_live_models(self) -> list[str]:
+        """Return list of live model specs configured in local .env (falls back to OS env)."""
+        env_file_vars = load_dotenv(override=True)
+        source = env_file_vars if any(k.endswith("_API_KEY") for k in env_file_vars) else os.environ
+        ready: list[str] = []
+        if _is_real_key(source.get("GEMINI_API_KEY", "")):
+            ready.append(f"gemini:{source.get('GEMINI_MODEL', 'gemini-3.5-flash-lite')}")
+        if _is_real_key(source.get("GROQ_API_KEY", "")):
+            ready.append(f"groq:{source.get('GROQ_MODEL', 'openai/gpt-oss-120b')}")
+        if _is_real_key(source.get("OPENROUTER_API_KEY", "")):
+            ready.append(f"openrouter:{source.get('OPENROUTER_MODEL', 'openrouter/free')}")
+        if _is_real_key(source.get("OPENAI_API_KEY", "")):
+            ready.append(f"openai:{source.get('OPENAI_MODEL', 'gpt-4o-mini')}")
+        if _is_real_key(source.get("ANTHROPIC_API_KEY", "")):
+            ready.append(f"anthropic:{source.get('ANTHROPIC_MODEL', 'claude-3-5-sonnet-latest')}")
+        return ready
 
     def run(
         self,
@@ -165,6 +196,7 @@ class ModelRunner:
     ) -> ModelResponse:
         t0 = time.perf_counter()
         if live_mode and ":" in model_name:
+            load_dotenv(override=True)
             provider, raw_text = self._call_live_api(model_name, prompt_text)
             live_flag = True
         else:
@@ -344,74 +376,103 @@ class ModelRunner:
         }
         return ("offline-simulator", json.dumps(payload, ensure_ascii=False))
 
+    def _post_json(self, url: str, headers: Dict[str, str], body_dict: Dict[str, object], provider: str) -> Dict[str, object]:
+        req_headers = {"User-Agent": "Safe-AI-Pipeline/1.0", "Content-Type": "application/json"}
+        req_headers.update(headers)
+        req = urllib.request.Request(
+            url,
+            data=json.dumps(body_dict).encode("utf-8"),
+            headers=req_headers,
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=45) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            detail = ""
+            try:
+                detail = exc.read().decode("utf-8", errors="replace")[:300]
+            except Exception:
+                detail = str(exc.reason)
+            raise RuntimeError(f"Live API '{provider}' failed with HTTP {exc.code}: {detail}") from exc
+        except urllib.error.URLError as exc:
+            raise RuntimeError(f"Live API '{provider}' network error: {exc.reason}") from exc
+
     def _call_live_api(self, model_spec: str, prompt_text: str) -> tuple[str, str]:
         provider, model_id = model_spec.split(":", 1)
         provider = provider.lower().strip()
+        model_id = model_id.strip()
 
-        if provider == "openai":
-            api_key = os.environ.get("OPENAI_API_KEY", "")
-            base_url = os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1").rstrip("/")
-            if not api_key:
-                raise RuntimeError("Missing OPENAI_API_KEY in environment/.env for live OpenAI call.")
-            body = json.dumps(
+        if provider in ("openai", "groq", "openrouter"):
+            if provider == "groq":
+                api_key = os.environ.get("GROQ_API_KEY") or os.environ.get("OPENAI_API_KEY", "")
+                base_url = os.environ.get("GROQ_BASE_URL", "https://api.groq.com/openai/v1").rstrip("/")
+                extra_headers: Dict[str, str] = {}
+            elif provider == "openrouter":
+                api_key = os.environ.get("OPENROUTER_API_KEY") or os.environ.get("OPENAI_API_KEY", "")
+                base_url = os.environ.get("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1").rstrip("/")
+                extra_headers = {
+                    "HTTP-Referer": "https://github.com/quy0358/Safe-AI-Pipeline",
+                    "X-Title": "Safe AI Coding Assistant Pipeline",
+                }
+            else:
+                api_key = os.environ.get("OPENAI_API_KEY", "")
+                base_url = os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1").rstrip("/")
+                extra_headers = {}
+
+            if not _is_real_key(api_key):
+                raise RuntimeError(
+                    f"Missing valid API key for '{provider}' in .env (set {provider.upper()}_API_KEY)."
+                )
+            headers = {"Authorization": f"Bearer {api_key}", **extra_headers}
+            data = self._post_json(
+                f"{base_url}/chat/completions",
+                headers,
                 {
                     "model": model_id,
                     "temperature": 0,
                     "messages": [{"role": "user", "content": prompt_text}],
-                }
-            ).encode("utf-8")
-            req = urllib.request.Request(
-                f"{base_url}/chat/completions",
-                data=body,
-                headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+                },
+                provider,
             )
-            with urllib.request.urlopen(req, timeout=45) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-            return ("live-openai", data["choices"][0]["message"]["content"])
+            return (f"live-{provider}", data["choices"][0]["message"]["content"])
 
         if provider == "anthropic":
             api_key = os.environ.get("ANTHROPIC_API_KEY", "")
             base_url = os.environ.get("ANTHROPIC_BASE_URL", "https://api.anthropic.com/v1").rstrip("/")
-            if not api_key:
-                raise RuntimeError("Missing ANTHROPIC_API_KEY in environment/.env for live Anthropic call.")
-            body = json.dumps(
+            if not _is_real_key(api_key):
+                raise RuntimeError("Missing valid ANTHROPIC_API_KEY in .env for live Anthropic call.")
+            data = self._post_json(
+                f"{base_url}/messages",
+                {"x-api-key": api_key, "anthropic-version": "2023-06-01"},
                 {
                     "model": model_id,
                     "max_tokens": 1200,
                     "temperature": 0,
                     "messages": [{"role": "user", "content": prompt_text}],
-                }
-            ).encode("utf-8")
-            req = urllib.request.Request(
-                f"{base_url}/messages",
-                data=body,
-                headers={
-                    "x-api-key": api_key,
-                    "anthropic-version": "2023-06-01",
-                    "Content-Type": "application/json",
                 },
+                provider,
             )
-            with urllib.request.urlopen(req, timeout=45) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
             return ("live-anthropic", data["content"][0]["text"])
 
         if provider == "gemini":
             api_key = os.environ.get("GEMINI_API_KEY", "")
-            if not api_key:
-                raise RuntimeError("Missing GEMINI_API_KEY in environment/.env for live Gemini call.")
+            if not _is_real_key(api_key):
+                raise RuntimeError("Missing valid GEMINI_API_KEY in .env for live Gemini call.")
             url = (
                 f"https://generativelanguage.googleapis.com/v1beta/models/"
                 f"{model_id}:generateContent?key={api_key}"
             )
-            body = json.dumps(
+            data = self._post_json(
+                url,
+                {},
                 {
                     "contents": [{"parts": [{"text": prompt_text}]}],
                     "generationConfig": {"temperature": 0},
-                }
-            ).encode("utf-8")
-            req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
-            with urllib.request.urlopen(req, timeout=45) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
+                },
+                provider,
+            )
             return ("live-gemini", data["candidates"][0]["content"]["parts"][0]["text"])
 
-        raise ValueError(f"Unsupported live provider '{provider}'. Use openai:, anthropic:, or gemini:.")
+        raise ValueError(
+            f"Unsupported live provider '{provider}'. Use gemini:, groq:, openrouter:, openai:, or anthropic:."
+        )
