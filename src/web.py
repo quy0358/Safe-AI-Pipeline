@@ -8,7 +8,7 @@ from src.pipeline import SafeAIPipeline
 
 PIPELINE = SafeAIPipeline()
 
-HTML_PAGE = """<!DOCTYPE html>
+HTML_PAGE = r"""<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="utf-8" />
