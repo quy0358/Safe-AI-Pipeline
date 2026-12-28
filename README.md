@@ -1,6 +1,6 @@
 # Safe AI Coding Assistant Pipeline
 
-> **NTU Internship 12/2026** — Pipeline CLI & Web an toàn cho các tác vụ hỗ trợ lập trình (`debug`, `review`, `generate`), ứng dụng đầy đủ kiến thức **Session 1–9** với bài toán chuẩn **Discount Calculator Test Oracle**.  
+> **NTU Internship 12/2026** — Pipeline CLI & Web an toàn cho các tác vụ hỗ trợ lập trình (debug, review, generate), ứng dụng đầy đủ kiến thức **Session 1–9** với bài toán chuẩn **Discount Calculator Test Oracle**.  
 > **Nhóm thực hiện**: Nguyễn Thành Quý & Võ Chí Thông
 
 ---
@@ -34,7 +34,7 @@ CLI / Web Request (debug | review | generate)
 ```
 
 ### Quy tắc nghiệp vụ Discount Use Case (Test Oracle)
-| Giá trị đơn hàng (VND) | Chiết khấu cơ bản | Cộng ngày lễ (`01/01`, `30/04`, `01/05`, `02/09`) | Giới hạn & Làm tròn |
+| Giá trị đơn hàng (VND) | Chiết khấu cơ bản | Cộng ngày lễ (01/01, 30/04, 01/05, 02/09) | Giới hạn & Làm tròn |
 |---|---|---|---|
 | `< 1.000.000` | `0%` | `0%` (không cộng) | Làm tròn xuống đến đồng (`ROUND_FLOOR`) |
 | `1.000.000` đến `< 5.000.000` | `5%` | `+5%` (`10%`) | Trần tối đa `18%` |
