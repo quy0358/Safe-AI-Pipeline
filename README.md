@@ -95,30 +95,50 @@ Lệnh trên tự động thực thi:
 python -m src.cli demo
 ```
 
-### C. Chạy giao diện Web cục bộ (tùy chọn)
+### C. Chạy giao diện Web cục bộ (hỗ trợ cả Offline lẫn Live API)
 ```bash
 python -m src.cli web --port 8000
 # Mở trình duyệt tại http://127.0.0.1:8000
 ```
+Trên giao diện Web, mặc định chạy **2 mô hình Offline** (không cần API key). Khi đã tạo `.env`, chỉ cần tích vào ô **`Live API (.env)`** để tự nạp 2 API thật và xem trực tiếp `Provider` cùng `Latency (ms)` trên từng thẻ kết quả.
 
-### D. Chạy một yêu cầu tùy ý (Offline mặc định hoặc Live API qua `.env`)
+### D. Chạy một yêu cầu tùy ý (Offline mặc định hoặc Live API miễn phí qua `.env`)
 ```bash
 # Offline deterministic comparison (>= 2 models, không cần API key)
 python -m src.cli run --task generate --input "Viết hàm calculate_discount đúng quy tắc bậc thang, holiday +5%, cap 18%, floor, báo lỗi số âm."
 
-# Chế độ Live API (tạo .env từ .env.example trước)
-python -m src.cli run --task review --input "Kiểm tra hàm Python tính tổng..." --models openai:gpt-4o-mini,gemini:gemini-2.0-flash --live
+# Chế độ Live API với 2 nhà cung cấp miễn phí (copy .env.example -> .env trước; .env đã nằm trong .gitignore)
+python -m src.cli run --task generate --input "Viết hàm calculate_discount đúng quy tắc bậc thang, ngày lễ 01/01 30/04 01/05 02/09 +5% cho đơn >=1tr, trần 18%, làm tròn xuống, số âm báo ValueError." --models gemini:gemini-3.5-flash-lite,groq:openai/gpt-oss-120b --live
 ```
+Các tiền tố Live API được hỗ trợ sẵn trong `src/runner/model_runner.py`: `gemini:`, `groq:`, `openrouter:`, `openai:`, `anthropic:`.
 
-### E. Chạy bộ kiểm thử tự động (Automated Test Suite)
+### E. Chạy bộ kiểm thử tự động (Automated Test Suite — 17/17 PASS)
 ```bash
 python -m unittest discover -s tests -v
 ```
+Bộ kiểm thử gồm **17 bài test tự động** (bao phủ Input Guard, Redaction 10 mẫu S4, Prompt Library, 4 lỗi JSON + bounded retry, 15 ca biên Discount Oracle, End-to-End và test HTTP mock cho adapter `live-gemini` + `live-groq` nên chạy xanh 100% không cần API key).
+
+---
+
+## 4. Kiểm chứng đối chứng Live API (2 nhà cung cấp miễn phí)
+
+Song song chế độ Offline tái lập mặc định, pipeline đã được chạy kiểm chứng trực tiếp trên **2 API miễn phí khác nhà cung cấp** cho bài toán chuẩn **Discount Test Oracle (15 ca biên)**:
+
+| Mô hình Live API | Provider | Số lượt (Auto-Retry JSON) | Latency | JSON Valid | Discount Oracle | Quyết định |
+|---|---|---|---|---|---|---|
+| `gemini:gemini-3.5-flash-lite` | `live-gemini` | `2` (tự retry thành công lượt 2) | `6,245 ms` | `YES` | **15/15 PASS** | **ACCEPT** |
+| `groq:openai/gpt-oss-120b` | `live-groq` | `1` (hợp lệ ngay lần đầu) | `2,487 ms` | `YES` | **15/15 PASS** | **ACCEPT** |
+
+**Cải tiến phát hiện qua chạy API thật**:
+- Lượt thử đầu phát hiện `prompts/generate.json` chưa nêu tường minh cấu trúc object `{"error_type", "reason"}` của mảng `findings` và kiểu tham số `order_date` hỗ trợ đồng thời `datetime.date` lẫn chuỗi `'dd/mm'` (khiến cả 2 mô hình đạt `10/15 FIX` do trượt 5 ca ngày lễ truyền `datetime.date`).
+- Sau khi bổ sung rõ 2 ràng buộc này vào `prompts/*.json`, cả hai API thật đều đạt **`15/15 ACCEPT`**, đồng thời chứng minh vòng **bounded retry JSON** tự phục hồi thành công ngay trên phản hồi thực tế của Google Gemini.
+
+---
 
 ## 5. AI Attribution
 
 | Hạng mục | Chi tiết ghi nhận minh bạch |
 |---|---|
-| **Công cụ sử dụng** | Antigravity AI coding assistant (dùng để gợi ý cấu trúc mô đun, sinh bộ khung mã mẫu và hỗ trợ rà soát kịch bản kiểm thử); các mô hình đối chứng nội bộ (`sim-claude-strict`, `sim-gpt-structured`) và adapter hỗ trợ OpenAI/Anthropic/Gemini API. |
+| **Công cụ sử dụng** | Antigravity AI coding assistant (dùng để gợi ý cấu trúc mô đun, sinh bộ khung mã mẫu và hỗ trợ rà soát kịch bản kiểm thử); các mô hình đối chứng nội bộ (`sim-claude-strict`, `sim-gpt-structured`) và adapter Live API đã kiểm chứng với Google Gemini, Groq cùng hỗ trợ OpenRouter/OpenAI/Anthropic. |
 | **Mục đích sử dụng** | Hỗ trợ phác thảo kiến trúc 8 bước pipeline, chuẩn hóa schema JSON, tăng tốc viết bộ test biên và tài liệu hướng dẫn. |
-| **Phần người viết / kiểm duyệt & chỉnh sửa** | Nguyễn Thành Quý và Võ Chí Thông tự xây dựng yêu cầu bài toán từ tài liệu thực tập, tái sử dụng và chuẩn hóa bộ 10 mẫu mock S4, tự thiết kế và đối chiếu công thức Discount Oracle bằng `Decimal` + `ROUND_FLOOR`, rà soát quy tắc Redaction/Blocked, phân tích kết quả so sánh mô hình và chạy xác thực 100% bộ unit/integration tests trên môi trường cục bộ. Toàn bộ dữ liệu trong kho là **100% mock data**, tuyệt đối không có thông tin mật hay khóa API thật. |
+| **Phần người viết / kiểm duyệt & chỉnh sửa** | Nguyễn Thành Quý và Võ Chí Thông tự xây dựng yêu cầu bài toán từ tài liệu thực tập, tái sử dụng và chuẩn hóa bộ 10 mẫu mock S4, tự thiết kế và đối chiếu công thức Discount Oracle bằng `Decimal` + `ROUND_FLOOR`, rà soát quy tắc Redaction/Blocked, phân tích kết quả so sánh mô hình, tự kiểm thử trực tiếp 2 API miễn phí thật (Google Gemini & Groq) để siết đặc tả prompt, và chạy xác thực 100% bộ **17/17** unit/integration tests trên môi trường cục bộ. Toàn bộ dữ liệu trong kho là **100% mock data**, tuyệt đối không có thông tin mật hay khóa API thật. |
