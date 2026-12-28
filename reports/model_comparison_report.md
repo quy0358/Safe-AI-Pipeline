@@ -6,8 +6,8 @@
 | M01 | review | v2.0.0 | `sim-gpt-structured` | 1 | YES | NONE | 1/1 | **ACCEPT** |
 | M02 | debug | v2.0.0 | `sim-claude-strict` | 1 | YES | NONE | 4/4 | **ACCEPT** |
 | M02 | debug | v2.0.0 | `sim-gpt-structured` | 1 | YES | NONE | 4/4 | **ACCEPT** |
-| M03 | generate | v2.0.0 | `sim-claude-strict` | 1 | YES | NONE | 14/14 | **ACCEPT** |
-| M03 | generate | v2.0.0 | `sim-gpt-structured` | 2 | YES | LOGIC | 11/14 | **FIX** |
+| M03 | generate | v2.0.0 | `sim-claude-strict` | 1 | YES | NONE | 15/15 | **ACCEPT** |
+| M03 | generate | v2.0.0 | `sim-gpt-structured` | 2 | YES | LOGIC | 12/15 | **FIX** |
 | M04 | debug | v2.0.0 | `sim-claude-strict` | 1 | YES | NONE | 1/1 | **ACCEPT** |
 | M04 | debug | v2.0.0 | `sim-gpt-structured` | 1 | YES | NONE | 1/1 | **ACCEPT** |
 | M05 | review | v2.0.0 | `sim-claude-strict` | 1 | YES | NONE | 1/1 | **ACCEPT** |

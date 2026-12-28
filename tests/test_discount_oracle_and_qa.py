@@ -68,6 +68,16 @@ class TestDiscountOracleAndQAGate(unittest.TestCase):
         self.assertEqual(res.error_category, "SYNTAX")
         self.assertEqual(res.decision, "FIX")
 
+    def test_qa_gate_catches_each_missing_holiday(self) -> None:
+        # Xóa lần lượt từng ngày lễ khỏi code đúng: QA Gate không được ACCEPT
+        full = 'HOLIDAYS = ("01/01", "30/04", "01/05", "02/09")'
+        for day in ("01/01", "30/04", "01/05", "02/09"):
+            days = tuple(d for d in ("01/01", "30/04", "01/05", "02/09") if d != day)
+            code = PERFECT_DISCOUNT_CODE.replace(full, f"HOLIDAYS = {days!r}")
+            self.assertNotEqual(code, PERFECT_DISCOUNT_CODE)
+            res = self.qa.evaluate("generate", ValidationResult(valid=True, parsed_json={"code": code}))
+            self.assertEqual(res.decision, "FIX", msg=day)
+
 
 if __name__ == "__main__":
     unittest.main()

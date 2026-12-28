@@ -120,7 +120,7 @@ python -m unittest discover -s tests -v
 ## 4. Kịch bản Demo 3–5 phút (3 Scenarios)
 
 1. **Phút 0:00 – 1:00 (Kiến trúc & 1 lệnh `run-all`)**: Chạy `python -m src.cli run-all`, mở nhanh các báo cáo tự sinh trong `reports/`.
-2. **Phút 1:00 – 2:30 (Scenario 1 — `SAFE`, Discount Use Case)**: Chạy `M03` trên Web UI hoặc CLI, chỉ rõ `sim-claude-strict` đạt `14/14` Oracle (`ACCEPT`), còn `sim-gpt-structured` bị bắt lỗi markdown fence ở lượt 1 (auto-retry thành công lượt 2) nhưng sai 3 ca logic ở QA Gate (`FIX`).
+2. **Phút 1:00 – 2:30 (Scenario 1 — `SAFE`, Discount Use Case)**: Chạy `M03` trên Web UI hoặc CLI, chỉ rõ `sim-claude-strict` đạt `15/15` Oracle (`ACCEPT`), còn `sim-gpt-structured` bị bắt lỗi markdown fence ở lượt 1 (auto-retry thành công lượt 2) nhưng sai 3 ca logic ở QA Gate (`FIX`).
 3. **Phút 2:30 – 3:30 (Scenario 2 — `REDACTED`)**: Chạy `M04` chứa mock `sk-live-...` và `Bearer ...`, chỉ rõ placeholder `<API_KEY_REDACTED>` / `<BEARER_TOKEN_REDACTED>` trong prompt gửi đi.
 4. **Phút 3:30 – 4:30 (Scenario 3 — `BLOCKED` & Automated Tests)**: Chạy `M09` (`CONFIDENTIAL` + `ROOT_MASTER_KEY`) thấy pipeline dừng lập tức (`models_called = 0`, `status = BLOCKED`, có ghi `audit_log.jsonl`), kết thúc bằng `python -m unittest discover -s tests -v`.
 

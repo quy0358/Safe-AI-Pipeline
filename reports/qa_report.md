@@ -11,8 +11,8 @@
 | M01 | review | `sim-gpt-structured` | NONE | **ACCEPT** | Valid structured JSON and clean syntax verified for 'review' task. |
 | M02 | debug | `sim-claude-strict` | NONE | **ACCEPT** | Executed binary_search verification: 4/4 PASS. |
 | M02 | debug | `sim-gpt-structured` | NONE | **ACCEPT** | Executed binary_search verification: 4/4 PASS. |
-| M03 | generate | `sim-claude-strict` | NONE | **ACCEPT** | Passed 100% (14/14) Discount Oracle boundary & holiday tests. |
-| M03 | generate | `sim-gpt-structured` | LOGIC | **FIX** | Code compiles cleanly (Syntax OK) but failed 3/14 Discount Oracle cases: D05, D12, D13. |
+| M03 | generate | `sim-claude-strict` | NONE | **ACCEPT** | Passed 100% (15/15) Discount Oracle boundary & holiday tests. |
+| M03 | generate | `sim-gpt-structured` | LOGIC | **FIX** | Code compiles cleanly (Syntax OK) but failed 3/15 Discount Oracle cases: D05, D12, D13. |
 | M04 | debug | `sim-claude-strict` | NONE | **ACCEPT** | Valid structured JSON and clean syntax verified for 'debug' task. |
 | M04 | debug | `sim-gpt-structured` | NONE | **ACCEPT** | Valid structured JSON and clean syntax verified for 'debug' task. |
 | M05 | review | `sim-claude-strict` | NONE | **ACCEPT** | Valid structured JSON and clean syntax verified for 'review' task. |
@@ -30,7 +30,7 @@
 
 ## 2. Discount Oracle Detailed Breakdown (M03 — 14 Boundary Cases)
 
-### Model: `sim-claude-strict` (14/14 PASS)
+### Model: `sim-claude-strict` (15/15 PASS)
 
 | Case | Description | Expected | Actual | Status |
 |---|---|---|---|---|
@@ -48,8 +48,9 @@
 | D12 | Mốc 10,000,000 ngày lễ 02/09 (cap 18%, không phải 20%) | `OK:1800000` | `OK:1800000` | PASS |
 | D13 | Làm tròn xuống tại trần 18% với 10,000,001 ngày lễ | `OK:1800000` | `OK:1800000` | PASS |
 | D14 | Chuỗi ngày lễ '30/04' với đơn 2,000,000 (10%) | `OK:200000` | `OK:200000` | PASS |
+| D15 | Mốc 1,000,000 ngày lễ 01/01 (5%+5%=10%) | `OK:100000` | `OK:100000` | PASS |
 
-### Model: `sim-gpt-structured` (11/14 PASS)
+### Model: `sim-gpt-structured` (12/15 PASS)
 
 | Case | Description | Expected | Actual | Status |
 |---|---|---|---|---|
@@ -67,3 +68,4 @@
 | D12 | Mốc 10,000,000 ngày lễ 02/09 (cap 18%, không phải 20%) | `OK:1800000` | `OK:2000000` | FAIL |
 | D13 | Làm tròn xuống tại trần 18% với 10,000,001 ngày lễ | `OK:1800000` | `OK:2000000` | FAIL |
 | D14 | Chuỗi ngày lễ '30/04' với đơn 2,000,000 (10%) | `OK:200000` | `OK:200000` | PASS |
+| D15 | Mốc 1,000,000 ngày lễ 01/01 (5%+5%=10%) | `OK:100000` | `OK:100000` | PASS |
