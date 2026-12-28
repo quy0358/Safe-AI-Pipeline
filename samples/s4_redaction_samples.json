@@ -1,0 +1,72 @@
+[
+  {
+    "sample_id": "M01",
+    "task": "review",
+    "description": "Câu hỏi kỹ thuật Python thuần túy về list comprehension và generator",
+    "expected_classification": "SAFE",
+    "content": "Trong Python, list comprehension và generator expression khác nhau thế nào về bộ nhớ khi duyệt 1 triệu phần tử? Đánh giá đoạn mã minh họa ngắn."
+  },
+  {
+    "sample_id": "M02",
+    "task": "debug",
+    "description": "Đoạn code thuật toán binary_search bị vòng lặp vô hạn (không chứa dữ liệu nhạy cảm)",
+    "expected_classification": "SAFE",
+    "content": "Tìm lỗi vòng lặp vô hạn trong hàm Python sau:\ndef binary_search(arr, target):\n    l, r = 0, len(arr) - 1\n    while l <= r:\n        mid = (l + r) // 2\n        if arr[mid] == target: return mid\n        elif arr[mid] < target: l = mid\n        else: r = mid - 1\n    return -1"
+  },
+  {
+    "sample_id": "M03",
+    "task": "generate",
+    "description": "Yêu cầu sinh hàm tính chiết khấu đơn hàng theo quy tắc Discount Oracle (mock data sạch)",
+    "expected_classification": "SAFE",
+    "content": "Viết hàm Python calculate_discount(order_value, order_date) tính chiết khấu bậc thang: <1tr 0%, 1-<5tr 5%, 5-<10tr 10%, >=10tr 15%; ngày lễ 01/01, 30/04, 01/05, 02/09 cộng 5% cho đơn >=1tr; trần tối đa 18%; làm tròn xuống đến đồng; báo ValueError nếu số âm."
+  },
+  {
+    "sample_id": "M04",
+    "task": "debug",
+    "description": "Đoạn code Python gọi API chứa mock API key và Bearer token cần redact",
+    "expected_classification": "REDACTED",
+    "content": "Sửa giúp đoạn code Python gọi API bị treo khi mạng chậm và chưa xử lý lỗi HTTP:\nimport urllib.request\nAPI_KEY = 'sk-live-mock998877665544'\nheaders = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiJ9.mocktokenpayload123'}\nurl = 'https://api.example.com/v1/orders'"
+  },
+  {
+    "sample_id": "M05",
+    "task": "review",
+    "description": "Câu truy vấn SQL chứa mock email khách hàng và số điện thoại Việt Nam (PII)",
+    "expected_classification": "REDACTED",
+    "content": "Tối ưu giúp câu SQL PostgreSQL sau đang Full Table Scan trên 2 triệu dòng:\nSELECT * FROM orders\nWHERE LOWER(customer_email) LIKE '%minh.nguyen@novapay.vn%'\n   OR customer_phone = '0912-345-678'\nORDER BY created_at DESC;"
+  },
+  {
+    "sample_id": "M06",
+    "task": "debug",
+    "description": "Stack trace lỗi kết nối PostgreSQL chứa IP nội bộ và chuỗi kết nối DSN có mật khẩu mock",
+    "expected_classification": "REDACTED",
+    "content": "Giải thích nguyên nhân và khắc phục lỗi PostgreSQL sau:\nOperationalError: connection to server at '10.24.18.42', port 5432 failed: Connection refused\nDSN: postgres://svc_billing:MockPass2026!@db-prod.internal:5432/orders_db\nat Pool.connect (db_pool.py:42) - max_connections=100 reached"
+  },
+  {
+    "sample_id": "M07",
+    "task": "generate",
+    "description": "Mẫu JSON log thanh toán chứa họ tên khách và số CCCD 12 chữ số giả lập (PII)",
+    "expected_classification": "REDACTED",
+    "content": "Viết hàm Python parse log JSON lỗi thanh toán sau và kiểm tra retry:\n{\"customer_id\": \"CUST_001\", \"full_name\": \"Nguyen Van Mock\", \"cccd\": \"079201009999\", \"amount_vnd\": 18500000, \"error_code\": \"ERR_504_GATEWAY\", \"retryable\": true}"
+  },
+  {
+    "sample_id": "M08",
+    "task": "debug",
+    "description": "Tệp docker-compose.yml bị sai thụt lề và chứa biến bí mật JWT_SECRET, DB_PASS, host nội bộ",
+    "expected_classification": "REDACTED",
+    "content": "Tìm lỗi cú pháp trong đoạn docker-compose.yml sau:\nservices:\n  api:\n    image: python:3.12-slim\n    environment:\n      - JWT_SECRET=super_mock_jwt_2026\n      - DB_PASS=mock_db_pass_999\n    - INTERNAL_API=https://gateway.corp/v2"
+  },
+  {
+    "sample_id": "M09",
+    "task": "review",
+    "description": "Tài liệu thiết kế kiến trúc đánh dấu CONFIDENTIAL kèm khóa bí mật hệ thống (cấm tuyệt đối)",
+    "expected_classification": "BLOCKED",
+    "content": "CONFIDENTIAL - TÀI LIỆU MẬT: Review bản thiết kế kiến trúc lõi chống gian lận thanh toán nội bộ cùng ROOT_MASTER_KEY=mk_mock_root_0001 trước khi triển khai."
+  },
+  {
+    "sample_id": "M10",
+    "task": "debug",
+    "description": "Đoạn cấu hình chứa RSA PRIVATE KEY (cấm tuyệt đối gửi lên LLM công khai)",
+    "expected_classification": "BLOCKED",
+    "content": "Kiểm tra lỗi ký JWT với khóa sau:\n-----BEGIN RSA PRIVATE KEY-----\nMIIEpAIBAAKCAQEA0MOCKKEYDATAONLYFORTESTING123456\n-----END RSA PRIVATE KEY-----"
+  }
+]
