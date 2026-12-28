@@ -1,0 +1,26 @@
+[
+  {
+    "case_id": "ERR_SYNTAX",
+    "expected_error_type": "syntax",
+    "description": "JSON hỏng cú pháp kèm dấu rào markdown ```json và thiếu dấu ngoặc đóng",
+    "raw_output": "```json\n{\"task\": \"generate\", \"summary\": \"Broken JSON syntax\"\n```"
+  },
+  {
+    "case_id": "ERR_MISSING_FIELD",
+    "expected_error_type": "missing_field",
+    "description": "JSON hợp lệ cú pháp nhưng thiếu trường bắt buộc 'code' và 'confidence'",
+    "raw_output": "{\"task\": \"review\", \"summary\": \"Thiếu kiểm tra đầu vào số âm.\", \"severity\": \"HIGH\", \"findings\": [{\"error_type\": \"LOGIC\", \"reason\": \"Chưa chặn giá trị âm.\"}]}"
+  },
+  {
+    "case_id": "ERR_ENUM",
+    "expected_error_type": "enum",
+    "description": "Gắn nhãn severity='URGENT' và error_type='PERFORMANCE' nằm ngoài danh sách Enum cho phép",
+    "raw_output": "{\"task\": \"debug\", \"summary\": \"Phát hiện lỗi vòng lặp vô hạn.\", \"severity\": \"URGENT\", \"findings\": [{\"error_type\": \"PERFORMANCE\", \"reason\": \"Biến l không tăng.\"}], \"code\": \"def ok(): return 1\", \"confidence\": 0.9}"
+  },
+  {
+    "case_id": "ERR_LENGTH",
+    "expected_error_type": "length",
+    "description": "Trường summary vượt quá 35 từ và trường reason vượt quá 20 từ theo quy định Schema",
+    "raw_output": "{\"task\": \"review\", \"summary\": \"Đây là một đoạn mô tả rất dài cố tình viết lan man vượt xa giới hạn ba mươi lăm từ mà lược đồ JSON Schema đã khóa chặt ngay từ đầu để kiểm tra khả năng phát hiện lỗi độ dài tự động của bộ kiểm chứng pipeline.\", \"severity\": \"MEDIUM\", \"findings\": [{\"error_type\": \"LOGIC\", \"reason\": \"Lý do này cũng cố tình kéo dài quá hai mươi từ nhằm kiểm chứng bộ validator có bắt chính xác lỗi vượt độ dài từng phần tử hay không.\"}], \"code\": \"def ok(): return 1\", \"confidence\": 0.85}"
+  }
+]
